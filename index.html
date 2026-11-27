@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>100 к 1 — День Матери</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+  body {
+    font-family: 'Oswald', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb300 0%, #ff8c00 50%, #e65100 100%);
+    background-size: 200% 200%;
+    animation: bgShift 15s ease infinite;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .emoji-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .emoji-bg span {
+    position: absolute; font-size: 8vw; opacity: 0.15;
+    animation: floatUp 20s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+  }
+  .emoji-bg span:nth-child(1) { left: 5%; top: 10%; animation-duration: 25s; animation-delay: 0s; font-size: 100px; }
+  .emoji-bg span:nth-child(2) { left: 85%; top: 20%; animation-duration: 20s; animation-delay: -5s; font-size: 120px; }
+  .emoji-bg span:nth-child(3) { left: 15%; top: 70%; animation-duration: 30s; animation-delay: -10s; font-size: 90px; }
+  .emoji-bg span:nth-child(4) { left: 75%; top: 60%; animation-duration: 22s; animation-delay: -2s; font-size: 110px; }
+  .emoji-bg span:nth-child(5) { left: 45%; top: 80%; animation-duration: 28s; animation-delay: -15s; font-size: 80px; }
+  .emoji-bg span:nth-child(6) { left: 50%; top: 5%; animation-duration: 24s; animation-delay: -8s; font-size: 130px; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(10vh) rotate(0deg) scale(1); opacity: 0.1; }
+    50% { opacity: 0.3; }
+    100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  #splashScreen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: transparent;
+    z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.4s, visibility 0.4s;
+  }
+  #splashScreen.hidden { opacity: 0; visibility: hidden; }
+
+  .logo-slot {
+    width: 70vw; max-width: 900px;
+    display: flex; align-items: center; justify-content: center;
+    animation: zoomIn 0.6s ease-out;
+  }
+  .css-logo { text-align: center; }
+  .logo-main {
+    display: inline-block;
+    font-size: 10.5vw; font-weight: 700; line-height: 1.05;
+    color: #ffcc00; letter-spacing: 4px; white-space: nowrap;
+    background: linear-gradient(160deg, #e53935 0%, #c62828 45%, #7f0000 100%);
+    border: 7px solid #ffcc00; border-radius: 22px;
+    padding: 1.2vw 4.5vw 1.5vw;
+    text-shadow: 0 6px 0 rgba(0,0,0,0.45), 0 0 45px rgba(255,204,0,0.55);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.55), inset 0 0 34px rgba(0,0,0,0.35);
+    transform: rotate(-2.5deg);
+    position: relative; overflow: hidden;
+  }
+  .logo-main::before {
+    content: ''; position: absolute; top: -60%; left: -80%;
+    width: 55%; height: 220%; transform: rotate(20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    animation: logoShine 3.2s ease-in-out infinite;
+  }
+  @keyframes logoShine {
+    0% { left: -80%; } 55% { left: 130%; } 100% { left: 130%; }
+  }
+  .logo-k { font-size: 0.5em; color: #fff; vertical-align: middle; letter-spacing: 0; }
+  .logo-ribbon {
+    display: inline-block; margin-top: -1.4vw; position: relative; z-index: 2;
+    background: linear-gradient(160deg, #1a3a75, #10265a);
+    border: 4px solid #ffcc00; border-radius: 12px;
+    padding: 0.7vw 3.5vw;
+    font-size: 2.6vw; font-weight: 500; letter-spacing: 10px; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+    transform: rotate(1.2deg);
+  }
+
+  #splashSubtitle {
+    display: none; margin-top: 26px; font-size: 2.2vw; color: #fff;
+    letter-spacing: 3px; text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+
+  @keyframes zoomIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .game-container {
+    display: flex; flex-direction: column; align-items: center;
+    opacity: 0; transition: opacity 0.4s; position: relative; z-index: 10;
+  }
+  .game-container.active { opacity: 1; }
+
+  .top-scoreboard {
+    background: #111; border: 6px solid #ffcc00; border-radius: 8px;
+    padding: 4px 40px; margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.8), inset 0 0 10px rgba(0,0,0,0.8);
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+    cursor: default;
+  }
+  .led-display {
+    font-family: 'Courier New', monospace; font-size: 42px; font-weight: bold;
+    color: #ffcc00; text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffaa00;
+    letter-spacing: 4px; background: #000; padding: 4px 16px;
+    border-radius: 4px; min-width: 120px; text-align: center;
+  }
+
+  .main-board-wrapper {
+    display: flex; background: #1a3a75; border: 8px solid #a0b4d0;
+    border-radius: 12px; padding: 10px; box-shadow: 0 15px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.2);
+    position: relative; width: 1100px; z-index: 10;
+  }
+  .main-board-wrapper::after {
+    content: ''; position: absolute; bottom: -25px; left: -20px; right: -20px; height: 30px;
+    background: #d93611; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.5), inset 0 3px 5px rgba(255,255,255,0.4);
+  }
+  .main-board-wrapper::before {
+    content: '● ● ● ● ● ● ● ● ● ●'; position: absolute; bottom: -22px; left: 0; right: 0;
+    color: #ffdd55; text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffaa00;
+    text-align: center; font-size: 18px; letter-spacing: 35px; z-index: 2;
+    animation: blinkLights 2s infinite alternate;
+  }
+  @keyframes blinkLights { 0% { opacity: 0.6; } 100% { opacity: 1; text-shadow: 0 0 20px #ffcc00, 0 0 40px #ffaa00; } }
+
+  .side-panel { width: 120px; display: flex; flex-direction: column; align-items: center; padding-top: 10px; }
+
+  .round-number-box {
+    width: 80px; height: 100px; background: #c81e1e; border: 4px solid #ff4444; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 50px;
+    color: #ffcc00; font-weight: bold; text-shadow: 2px 2px 0 #000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,0,0,0.3); margin-bottom: 30px;
+  }
+
+  .crosses-container { display: flex; flex-direction: column; gap: 10px; }
+  .cross {
+    width: 50px; height: 40px; background: #a01010; border: 3px solid #ff3333; border-radius: 6px;
+    cursor: pointer; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); transition: all 0.1s;
+  }
+  .cross::before, .cross::after {
+    content: ''; position: absolute; top: 50%; left: 50%; width: 30px; height: 6px;
+    background: #ffcc00; border-radius: 3px; transform: translate(-50%, -50%) rotate(45deg);
+    opacity: 0.2; transition: opacity 0.1s;
+  }
+  .cross::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .cross.active { background: #ff0000; border-color: #ffff00; box-shadow: 0 0 20px #ff0000, inset 0 0 10px #ffff00; }
+  .cross.active::before, .cross.active::after { opacity: 1; box-shadow: 0 0 10px #ffcc00; }
+
+  .center-panel {
+    flex: 1; padding: 0 10px; display: flex; flex-direction: column;
+    justify-content: center;
+  }
+
+  .question-bar {
+    background: #000; color: #fff; font-size: 16px; text-align: center; padding: 10px;
+    border-radius: 6px; margin-bottom: 8px; border: 3px solid #555;
+    min-height: 46px; display: flex; align-items: center; justify-content: center;
+    font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  .blitz-container { display: flex; gap: 20px; width: 100%; }
+  .blitz-column { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+  .blitz-row {
+    display: flex; height: 32px; border-radius: 6px; overflow: hidden;
+    border: 2px solid #b36b00; background: #000;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .blitz-text {
+    flex: 1; display: flex; align-items: center;
+    padding: 0 10px; overflow: hidden;
+    color: #fff; font-size: 11px; line-height: 1.2; letter-spacing: 0.2px;
+    word-break: break-word;
+  }
+  .blitz-row.selected {
+    border-color: #ffcc00; background: #221a00;
+    animation: selPulse 1s infinite;
+    cursor: pointer;
+  }
+  @keyframes selPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(255,204,0,0.6); }
+    50% { box-shadow: 0 0 18px rgba(255,204,0,1); }
+  }
+  .blitz-row.opened {
+    border-color: #00ff00; background: #003300;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+  }
+  .blitz-row.miss {
+    border-color: #ff0000; background: #330000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  }
+  .blitz-row.opened .blitz-text {
+    color: #00ff00; font-weight: 700; text-transform: uppercase; font-size: 13px;
+  }
+
+  .blitz-pts {
+    width: 56px; display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 16px; color: #ffcc00; border-left: 2px solid #333;
+    background: #111;
+  }
+  .blitz-row.opened .blitz-pts { color: #00ff00; border-left-color: #00ff00; }
+  .blitz-row.miss .blitz-pts { color: #ff4444; border-left-color: #ff4444; }
+
+  .answers-container { display: flex; flex-direction: column; gap: 6px; }
+  .answer-row {
+    display: flex; height: 42px; border-radius: 6px; overflow: hidden;
+    cursor: pointer; transition: transform 0.1s; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .answer-row:active { transform: scale(0.99); }
+  .answer-rank {
+    width: 60px; background: #d93611; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #ffcc00; font-weight: bold; text-shadow: 2px 2px 0 #000;
+    border-right: 2px solid #fff; z-index: 2;
+  }
+  .answer-content {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 15px; font-size: 16px; font-weight: 700; text-transform: uppercase; color: #000;
+    background: repeating-linear-gradient(90deg, #ffcc00, #ffcc00 15px, #ff9900 15px, #ff9900 30px);
+    transition: background 0.3s, color 0.3s; z-index: 2;
+  }
+  .answer-row.hidden .answer-content { color: transparent; border: 2px solid #b36b00; }
+  .answer-row.hidden .answer-pts { color: transparent; }
+  .answer-row.hidden .answer-rank { background: #222; color: #444; border-right: 2px solid #333; text-shadow: none; }
+
+  .answer-pts { font-size: 20px; font-weight: 900; color: #000; min-width: 50px; text-align: right; }
+
+  .answer-row.opened .answer-content { background: #000; color: #fff; border: 2px solid #ffcc00; }
+  .answer-row.opened .answer-pts { color: #ffcc00; }
+  .answer-row.opened .answer-rank { background: #ffcc00; color: #000; border-right: 2px solid #ffcc00; }
+
+  @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); } }
+  .cross.active { animation: pulseRed 0.4s; }
+
+  @keyframes slideIn { 0% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+  .answer-row.opened .answer-content { animation: slideIn 0.2s ease-out; }
+
+  .firework-particle {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99;
+    animation: explode 0.9s ease-out forwards;
+  }
+  @keyframes explode {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  .team-box {
+    width: 100px; margin-bottom: 14px; padding: 6px 4px;
+    background: #1a1400; border: 4px solid #ffcc00; border-radius: 8px;
+    cursor: pointer; text-align: center;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.55), inset 0 0 10px rgba(0,0,0,0.8);
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  .team-box:hover { transform: scale(1.06); box-shadow: 0 0 25px rgba(255, 221, 85, 0.8); }
+  .team-led {
+    font-family: 'Courier New', monospace; font-size: 24px; font-weight: bold;
+    color: #ffdd55; text-shadow: 0 0 8px #ffcc00; letter-spacing: 2px;
+    background: #000; padding: 4px 8px; border-radius: 4px; min-width: 70px; text-align: center;
+  }
+  .team-box.flash { animation: teamFlash 0.6s; }
+  @keyframes teamFlash { 0% { box-shadow: 0 0 40px #ffdd55; } 100% { box-shadow: 0 0 15px rgba(255, 204, 0, 0.55); } }
+
+  #interScreen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: transparent; z-index: 200;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s;
+  }
+  #interScreen.show { opacity: 1; visibility: visible; }
+  .inter-round-name {
+    font-size: 9vw; font-weight: 700; color: #ffcc00;
+    text-shadow: 0 0 40px #ff9900, 0 4px 12px rgba(0,0,0,0.9), 0 0 80px rgba(0,0,0,0.6);
+    letter-spacing: 0.05em; text-align: center; animation: zoomIn 0.6s ease-out;
+  }
+
+  #transferOverlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.94); z-index: 300;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+  }
+  #transferOverlay.show { opacity: 1; visibility: visible; }
+  .transfer-title { font-size: 34px; color: #ffcc00; letter-spacing: 3px; text-shadow: 0 0 20px #ff9900; }
+  .transfer-bank { font-size: 64px; color: #fff; font-weight: 700; text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+  .transfer-hint { font-size: 18px; color: #ccc; letter-spacing: 2px; text-transform: uppercase; }
+  .transfer-plates { display: flex; gap: 70px; }
+  .plate {
+    width: 190px; padding: 26px 0; text-align: center; font-size: 44px;
+    color: #ffdd55; background: #1a1400; border: 5px solid #ffcc00; border-radius: 12px;
+    cursor: pointer; transition: transform 0.1s, box-shadow 0.2s;
+  }
+  .plate:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 221, 85, 0.8); }
+  .transfer-skip {
+    font-size: 17px; color: #aaa; cursor: pointer;
+    text-decoration: underline; letter-spacing: 1px;
+  }
+
+  #soundToast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    background: #111; border: 3px solid #ffcc00; color: #ffcc00;
+    padding: 10px 26px; border-radius: 8px; font-size: 18px; letter-spacing: 2px;
+    z-index: 500; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+</style>
+<body>
+
+<div class="emoji-bg">
+  <span>😊</span><span>❤️</span><span>🌼</span><span>💐</span><span>😌</span><span>💖</span>
+</div>
+
+<div id="splashScreen">
+  <div class="logo-slot" id="logoSlot">
+    <div class="css-logo">
+      <div class="logo-main">100&nbsp;<span class="logo-k">к</span>&nbsp;1</div>
+      <div class="logo-ribbon">ДЕНЬ МАТЕРИ</div>
+    </div>
+  </div>
+  <div id="splashSubtitle">СПАСИБО ЗА ИГРУ!</div>
+</div>
+
+<div id="interScreen">
+  <div class="inter-round-name" id="interName"></div>
+</div>
+
+<div id="transferOverlay">
+  <div class="transfer-title">БАНК РАУНДА</div>
+  <div class="transfer-bank" id="transferBank">0</div>
+  <div class="transfer-hint">Выберите, кому засчитать</div>
+  <div class="transfer-plates">
+    <div class="plate" id="plateLeft">◀</div>
+    <div class="plate" id="plateRight">▶</div>
+  </div>
+  <div class="transfer-skip" id="transferSkip">СБРОСИТЬ БАНК И ПРОДОЛЖИТЬ</div>
+</div>
+
+<div id="soundToast"></div>
+
+<div class="game-container" id="gameContainer">
+
+  <div class="top-scoreboard" id="topScoreboard" title="">
+    <div class="led-display" id="totalScore">0</div>
+  </div>
+
+  <div class="main-board-wrapper">
+    <div class="side-panel">
+      <div class="team-box" id="teamLeft"><div class="team-led" id="teamLeftScore">0</div></div>
+      <div class="round-number-box" id="leftRoundNum">1</div>
+      <div class="crosses-container" id="leftCrosses">
+        <div class="cross"></div>
+        <div class="cross"></div>
+        <div class="cross"></div>
+      </div>
+    </div>
+
+    <div class="center-panel">
+      <div class="question-bar" id="questionText">ВОПРОС ЗАГРУЖАЕТСЯ...</div>
+      <div id="board"></div>
+    </div>
+
+    <div class="side-panel">
+      <div class="team-box" id="teamRight"><div class="team-led" id="teamRightScore">0</div></div>
+      <div class="round-number-box" id="rightRoundNum">1</div>
+      <div class="crosses-container" id="rightCrosses">
+        <div class="cross"></div>
+        <div class="cross"></div>
+        <div class="cross"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== АУДИО ==================
+     Замените ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ и имена файлов.
+================================================== -->
+<audio id="startMusic" loop>
+  <source src="https://cdn.jsdelivr.net/gh/ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ@main/audio/start.mp3" type="audio/mpeg">
+</audio>
+<audio id="endMusic" loop>
+  <source src="https://cdn.jsdelivr.net/gh/ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ@main/audio/end.mp3" type="audio/mpeg">
+</audio>
+<audio id="supergameMusic" loop>
+  <source src="https://cdn.jsdelivr.net/gh/ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ@main/audio/supergame.mp3" type="audio/mpeg">
+</audio>
+<audio id="interMusic" loop>
+  <source src="https://cdn.jsdelivr.net/gh/ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ@main/audio/inter.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ========== ДАННЫЕ ==========
+const DATA = [
+  {
+    roundNum: 1, roundType: 'normal',
+    q: "Что мама всегда прячет “на особый случай”?",
+    answers: ["Деньги", "Конфеты", "Подарки", "Коньяк", "Сервиз", "Украшения", "Косметика", "Сладости", "Бельё", "Варенье"],
+    votes: [24, 18, 13, 10, 9, 8, 6, 5, 4, 3]
+  },
+  {
+    roundNum: 2, roundType: 'double',
+    q: "Какую вещь мама передаёт из поколения в поколение?",
+    answers: ["Украшения", "Рецепт", "Посуда", "Икону", "Платок", "Альбом", "Скатерть", "Книгу", "Часы", "Вазу"],
+    votes: [22, 17, 13, 10, 9, 8, 7, 5, 5, 4]
+  },
+  {
+    roundNum: 3, roundType: 'triple',
+    q: "Что мама чаще всего говорит детям дома?",
+    answers: ["Помой руки", "Убери за собой", "Иди кушать", "Телефон выключи", "Сделал уроки", "Не бегай", "Люблю тебя", "Тише", "Надень тапки", "Я сказала"],
+    votes: [20, 17, 14, 12, 10, 8, 7, 5, 4, 3]
+  },
+  {
+    roundNum: 4, roundType: 'reverse',
+    q: "Назови то, что мама почти никогда не разрешает, но все дети просят",
+    answers: ["Сладкое", "Телефон", "Мультики", "Питомца", "Не спать", "Чипсы", "Гулять", "Игрушку", "Прыгать", "Один дома"],
+    votes: [20, 18, 13, 11, 10, 8, 7, 6, 4, 3]
+  },
+  {
+    roundNum: 5, roundType: 'blitz',
+    blitzQuestions: [
+      { q: "Что мама всегда берёт с собой на прогулку?", answers: ["Салфетки", "Водичку", "Кошелёк", "Телефон", "Ключи", "Сумку", "Перекус", "Зонт", "Аптечку", "Игрушку"], votes: [21, 18, 13, 11, 9, 8, 7, 5, 4, 4] },
+      { q: "Какое блюдо у мамы получается лучше всего?", answers: ["Борщ", "Пироги", "Блины", "Оливье", "Котлеты", "Плов", "Печенье", "Суп", "Торт", "Голубцы"], votes: [22, 19, 16, 12, 10, 8, 6, 5, 4, 3] },
+      { q: "Что мама делает, когда ты болеешь?", answers: ["Температуру", "Лекарство", "Чай", "Одеяло", "Бульон", "Спать", "К врачу", "Горчичники", "Обнимает", "Горло"], votes: [20, 18, 15, 13, 11, 9, 7, 5, 4, 3] },
+      { q: "Что мама прячет в дальний ящик?", answers: ["Шоколад", "Деньги", "Документы", "Украшения", "Лекарства", "Фотографии", "Подарки", "Сладости", "Косметика", "Реликвии"], votes: [19, 17, 14, 12, 10, 8, 7, 5, 4, 3] },
+      { q: "Что мама просит сделать по дому?", answers: ["Помыть посуду", "Убрать комнату", "Вынести мусор", "Пропылесосить", "Помыть полы", "Постирать", "Полить цветы", "Погладить", "Приготовить", "Сходить в магазин"], votes: [23, 18, 14, 11, 9, 8, 6, 5, 4, 2] },
+      { q: "Назовите одно слово, которое приходит на ум, когда вы думаете о маме", answers: ["Любовь", "Доброта", "Тепло", "Забота", "Дом", "Нежность", "Понимание", "Сила", "Красота", "Счастье"], votes: [25, 18, 15, 14, 10, 6, 4, 3, 3, 2] },
+      { q: "Что мама делает, когда ты провинился?", answers: ["Ругает", "Объясняет", "Наказывает", "Молчит", "Вздыхает", "Лишает телефона", "Заставляет извиниться", "Плачет", "Звонит папе", "Прощает"], votes: [23, 18, 15, 12, 9, 8, 6, 5, 3, 2] },
+      { q: "Чем мама лечит плохое настроение?", answers: ["Объятиями", "Словами", "Вкусненьким", "Шоколадом", "Чаем", "Улыбкой", "Сказками", "Мультиками", "Играми", "Похвалой"], votes: [26, 16, 14, 12, 10, 8, 5, 4, 3, 2] },
+      { q: "Какая игрушка была у мамы в детстве?", answers: ["Кукла", "Мишка", "Мяч", "Кубики", "Пирамидка", "Юла", "Машинка", "Скакалка", "Лото", "Обруч"], votes: [25, 17, 13, 11, 9, 7, 6, 5, 4, 3] },
+      { q: "Какое качество мамы ты хотел бы перенять?", answers: ["Доброту", "Терпение", "Мудрость", "Заботу", "Силу", "Оптимизм", "Трудолюбие", "Умение готовить", "Спокойствие", "Чувство юмора"], votes: [24, 18, 14, 11, 9, 8, 6, 5, 3, 2] }
+    ]
+  }
+];
+
+const ROUND_NAMES = {
+  normal:  'ПРОСТАЯ ИГРА',
+  double:  'ДВОЙНАЯ ИГРА',
+  triple:  'ТРОЙНАЯ ИГРА',
+  reverse: 'ИГРА НАОБОРОТ',
+  blitz:   'СУПЕРИГРА'
+};
+
+// ========== СОСТОЯНИЕ ==========
+let phase = 'splash';
+let gameEnded = false;
+let currentIndex = 0;
+let totalScoreVal = 0;
+let teamScores = [0, 0];
+let blitzSelected = null;
+let soundOn = true;
+let pendingAfter = 'inter';
+
+// DOM
+const splashScreen   = document.getElementById('splashScreen');
+const splashSubtitle = document.getElementById('splashSubtitle');
+const interScreen    = document.getElementById('interScreen');
+const interName      = document.getElementById('interName');
+const transferOverlay= document.getElementById('transferOverlay');
+const transferBankEl = document.getElementById('transferBank');
+const gameContainer  = document.getElementById('gameContainer');
+const startMusic     = document.getElementById('startMusic');
+const endMusic       = document.getElementById('endMusic');
+const supergameMusic = document.getElementById('supergameMusic');
+const interMusic     = document.getElementById('interMusic');
+const questionEl     = document.getElementById('questionText');
+const boardEl        = document.getElementById('board');
+const totalScoreEl   = document.getElementById('totalScore');
+const topScoreboard  = document.getElementById('topScoreboard');
+const teamScoreEls   = [document.getElementById('teamLeftScore'), document.getElementById('teamRightScore')];
+const teamBoxEls     = [document.getElementById('teamLeft'), document.getElementById('teamRight')];
+const leftRoundNumEl = document.getElementById('leftRoundNum');
+const rightRoundNumEl= document.getElementById('rightRoundNum');
+const leftCrossesEl  = document.getElementById('leftCrosses');
+const rightCrossesEl = document.getElementById('rightCrosses');
+
+// ========== АУДИО-ХЕЛПЕРЫ ==========
+function stopAllMusic() {
+  startMusic.pause();
+  endMusic.pause();
+  supergameMusic.pause();
+  interMusic.pause();
+}
+function playMusic(audioEl) {
+  if (!soundOn) return;
+  stopAllMusic();
+  audioEl.currentTime = 0;
+  audioEl.play().catch(()=>{});
+}
+function pauseAllMusic() {
+  startMusic.pause();
+  endMusic.pause();
+  supergameMusic.pause();
+  interMusic.pause();
+}
+
+// ========== ЗВУКИ (Web Audio) ==========
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playCorrect() {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx(); const now = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, now + i * 0.08); gain.gain.linearRampToValueAtTime(0.15, now + i * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+      osc.connect(gain).connect(ctx.destination); osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.3);
+    });
+  } catch(e) {}
+}
+function playWrong() {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx(); const now = ctx.currentTime;
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(150, now); osc.frequency.exponentialRampToValueAtTime(50, now + 0.3);
+    gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.4);
+  } catch(e) {}
+}
+function applySoundState() {
+  if (!soundOn) { pauseAllMusic(); return; }
+  if (phase === 'splash') {
+    playMusic(gameEnded ? endMusic : startMusic);
+  } else if (phase === 'inter') {
+    playMusic(interMusic);
+  } else if (phase === 'game') {
+    const q = getCurrentQuestion();
+    if (q && q.roundType === 'blitz') playMusic(supergameMusic);
+  }
+}
+let toastTimer = null;
+function showToast(text) {
+  const t = document.getElementById('soundToast');
+  t.textContent = text;
+  t.style.opacity = 1;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.opacity = 0; }, 1200);
+}
+
+// ========== ФЕЙЕРВЕРК ==========
+function triggerFirework(element) {
+  const rect = element.getBoundingClientRect();
+  const colors = ['#ffcc00', '#ff3333', '#00ff00', '#0055ff', '#ff00ff', '#00ffff'];
+  for (let i = 0; i < 26; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'firework-particle';
+    const startX = rect.left + Math.random() * rect.width;
+    const startY = rect.top + rect.height / 2;
+    particle.style.left = startX + 'px';
+    particle.style.top = startY + 'px';
+    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 60 + Math.random() * 120;
+    particle.style.setProperty('--tx', (Math.cos(angle) * distance) + 'px');
+    particle.style.setProperty('--ty', (Math.sin(angle) * distance) + 'px');
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 900);
+  }
+}
+function triggerBigFirework() {
+  const colors = ['#ffcc00', '#ff3333', '#00ff00', '#0055ff', '#ff00ff', '#00ffff', '#ffffff'];
+  const w = window.innerWidth, h = window.innerHeight;
+  for (let s = 0; s < 5; s++) {
+    const cx = w * (0.2 + Math.random() * 0.6);
+    const cy = h * (0.2 + Math.random() * 0.5);
+    setTimeout(() => {
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'firework-particle';
+        particle.style.left = cx + 'px';
+        particle.style.top = cy + 'px';
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 220;
+        particle.style.setProperty('--tx', (Math.cos(angle) * distance) + 'px');
+        particle.style.setProperty('--ty', (Math.sin(angle) * distance) + 'px');
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 900);
+      }
+    }, s * 90);
+  }
+}
+
+// ========== НЕЧЁТКОЕ РАСПОЗНАВАНИЕ ==========
+function norm(s) {
+  return (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function lev(a, b) {
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 2) return 3;
+  const d = Array.from({length: m + 1}, (_, i) => { const row = new Array(n + 1).fill(0); row[0] = i; return row; });
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++)
+    for (let j = 1; j <= n; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[m][n];
+}
+function fuzzyMatch(val, answer) {
+  const v = norm(val), a = norm(answer);
+  if (!v || !a) return false;
+  if (v === a) return true;
+  if (v.length >= 4 && (a.includes(v) || v.includes(a))) return true;
+  const vw = v.split(' ').filter(Boolean), aw = a.split(' ').filter(Boolean);
+  let matched = 0;
+  for (const w of aw) {
+    if (vw.some(t => t === w || (w.length >= 5 && lev(t, w) <= 1) || (w.length >= 9 && lev(t, w) <= 2))) matched++;
+  }
+  return matched >= Math.max(1, Math.ceil(aw.length * 0.6));
+}
+
+// ========== ЛОГИКА ==========
+function getCurrentQuestion() { return DATA[currentIndex]; }
+
+function calcPoints(votes, type) {
+  if (type === 'reverse') return (24 - votes) * 5;
+  if (type === 'double') return votes * 2;
+  if (type === 'triple') return votes * 3;
+  return votes;
+}
+function updateScore(val) {
+  totalScoreVal += val;
+  totalScoreEl.textContent = totalScoreVal;
+}
+function resetScore() {
+  totalScoreVal = 0;
+  totalScoreEl.textContent = 0;
+}
+function resetCrosses() {
+  leftCrossesEl.querySelectorAll('.cross').forEach(c => c.classList.remove('active'));
+  rightCrossesEl.querySelectorAll('.cross').forEach(c => c.classList.remove('active'));
+}
+function transferTo(team) {
+  if (totalScoreVal > 0) {
+    teamScores[team] += totalScoreVal;
+    teamScoreEls[team].textContent = teamScores[team];
+    teamBoxEls[team].classList.remove('flash');
+    void teamBoxEls[team].offsetWidth;
+    teamBoxEls[team].classList.add('flash');
+  }
+  totalScoreVal = 0;
+  totalScoreEl.textContent = 0;
+}
+function isTopAnswer(q, index) {
+  const votesArr = q.votes;
+  if (!votesArr) return false;
+  const target = votesArr[index];
+  for (let i = 0; i < index; i++) {
+    if (votesArr[i] >= target) return false;
+  }
+  return true;
+}
+
+function renderBoard() {
+  const q = getCurrentQuestion();
+  if (!q) return;
+
+  boardEl.innerHTML = '';
+
+  leftRoundNumEl.textContent = q.roundNum;
+  rightRoundNumEl.textContent = q.roundNum;
+
+  if (q.roundType === 'blitz') {
+    // Верхнюю строку в суперигре НЕ показываем
+    questionEl.style.display = 'none';
+
+    blitzSelected = null;
+
+    const container = document.createElement('div');
+    container.className = 'blitz-container';
+
+    for (let col = 0; col < 2; col++) {
+      const colEl = document.createElement('div');
+      colEl.className = 'blitz-column';
+
+      for (let i = 0; i < q.blitzQuestions.length; i++) {
+        const row = document.createElement('div');
+        row.className = 'blitz-row';
+        row.dataset.qi = i;
+        // Пустая строка: ни вопроса, ни подсказки — только чёрный блок и баллы
+        row.innerHTML = '<div class="blitz-text blitz-question"></div><div class="blitz-pts">—</div>';
+        row.addEventListener('click', () => selectBlitzRow(row));
+        colEl.appendChild(row);
+      }
+
+      container.appendChild(colEl);
+    }
+    boardEl.appendChild(container);
+
+  } else {
+    questionEl.style.display = 'flex';
+    questionEl.textContent = q.q;
+
+    const container = document.createElement('div');
+    container.className = 'answers-container';
+
+    q.answers.forEach((ans, i) => {
+      const row = document.createElement('div');
+      row.className = 'row answer-row hidden';
+
+      const rank = document.createElement('div'); rank.className = 'answer-rank'; rank.textContent = i + 1;
+      const content = document.createElement('div'); content.className = 'answer-content';
+      const text = document.createElement('span'); text.textContent = ans;
+      const pts = document.createElement('span'); pts.className = 'answer-pts'; pts.textContent = calcPoints(q.votes[i], q.roundType);
+
+      content.appendChild(text); content.appendChild(pts); row.appendChild(rank); row.appendChild(content);
+
+      row.addEventListener('click', () => {
+        if (row.classList.contains('hidden')) {
+          row.classList.remove('hidden'); row.classList.add('opened');
+          const points = calcPoints(q.votes[i], q.roundType);
+          updateScore(points);
+          playCorrect();
+          if (isTopAnswer(q, i)) triggerBigFirework();
+          else triggerFirework(row);
+        }
+      });
+
+      container.appendChild(row);
+    });
+    boardEl.appendChild(container);
+  }
+}
+
+// ========== СУПЕРИГРА: КЛИК + ЦИФРА ==========
+function selectBlitzRow(row) {
+  if (row.classList.contains('opened') || row.classList.contains('miss')) {
+    showToast('СТРОЧКА УЖЕ ОТКРЫТА');
+    return;
+  }
+  if (blitzSelected === row) { blitzSelected = null; row.classList.remove('selected'); return; }
+  if (blitzSelected) blitzSelected.classList.remove('selected');
+  blitzSelected = row;
+  row.classList.add('selected');
+}
+function deselectBlitz() {
+  if (blitzSelected) blitzSelected.classList.remove('selected');
+  blitzSelected = null;
+}
+function blitzReveal(d) {
+  if (phase !== 'game') return;
+  const q = getCurrentQuestion();
+  if (!q || q.roundType !== 'blitz') return;
+  if (!blitzSelected) { showToast('СНАЧАЛА ВЫБЕРИТЕ СТРОЧКУ МЫШКОЙ'); return; }
+  const row = blitzSelected;
+  const bq = q.blitzQuestions[+row.dataset.qi];
+  const pts = bq.votes[d - 1];
+
+  row.classList.remove('selected');
+  row.classList.add('opened');
+  row.querySelector('.blitz-question').textContent = bq.answers[d - 1];
+  row.querySelector('.blitz-pts').textContent = pts;
+  blitzSelected = null;
+
+  updateScore(pts);
+  playCorrect();
+  if (isTopAnswer(bq, d - 1)) triggerBigFirework();
+  else triggerFirework(row);
+}
+function blitzMiss() {
+  if (phase !== 'game') return;
+  const q = getCurrentQuestion();
+  if (!q || q.roundType !== 'blitz') return;
+  if (!blitzSelected) { showToast('СНАЧАЛА ВЫБЕРИТЕ СТРОЧКУ МЫШКОЙ'); return; }
+  const row = blitzSelected;
+  row.classList.remove('selected');
+  row.classList.add('miss');
+  row.querySelector('.blitz-question').textContent = '';
+  row.querySelector('.blitz-pts').textContent = '0';
+  blitzSelected = null;
+  playWrong();
+}
+
+// ========== ЭКРАНЫ ==========
+function showSplash() {
+  phase = 'splash';
+  splashScreen.classList.remove('hidden');
+  gameContainer.classList.remove('active');
+  playMusic(gameEnded ? endMusic : startMusic);
+}
+function hideSplash() {
+  splashScreen.classList.add('hidden');
+  splashSubtitle.style.display = 'none';
+  gameContainer.classList.add('active');
+  startMusic.pause();
+  endMusic.pause();
+}
+function showInter() {
+  phase = 'inter';
+  interName.textContent = ROUND_NAMES[getCurrentQuestion().roundType];
+  interScreen.classList.add('show');
+  gameContainer.classList.remove('active');
+  playMusic(interMusic);
+}
+function hideInter() {
+  interScreen.classList.remove('show');
+  interMusic.pause();
+  gameContainer.classList.add('active');
+  const q = getCurrentQuestion();
+  if (q && q.roundType === 'blitz') playMusic(supergameMusic);
+  else pauseAllMusic();
+}
+function showTransferOverlay(after) {
+  pendingAfter = after || 'inter';
+  phase = 'transfer';
+  transferBankEl.textContent = totalScoreVal;
+  transferOverlay.classList.add('show');
+  pauseAllMusic();
+}
+function resolveTransfer(team) {
+  if (team === 0 || team === 1) transferTo(team);
+  else { totalScoreVal = 0; totalScoreEl.textContent = 0; }
+  transferOverlay.classList.remove('show');
+  if (pendingAfter === 'end') doEndGame();
+  else showInter();
+}
+function doEndGame() {
+  gameEnded = true;
+  splashSubtitle.style.display = 'block';
+  showSplash();
+}
+
+// ========== СКРЫТАЯ КНОПКА: ВЕРХНЕЕ ТАБЛО ==========
+topScoreboard.addEventListener('click', () => {
+  if (phase !== 'game') return;
+  const q = getCurrentQuestion();
+
+  if (q.roundType === 'blitz') {
+    if (totalScoreVal > 0) showTransferOverlay('end');
+    else doEndGame();
+    return;
+  }
+
+  currentIndex = (currentIndex + 1) % DATA.length;
+  resetCrosses();
+  if (totalScoreVal > 0) showTransferOverlay('inter');
+  else showInter();
+});
+
+// ========== УПРАВЛЕНИЕ ==========
+function advance() {
+  const q = getCurrentQuestion();
+
+  if (q.roundType === 'blitz') {
+    if (totalScoreVal > 0) showTransferOverlay('end');
+    else doEndGame();
+    return;
+  }
+
+  currentIndex = (currentIndex + 1) % DATA.length;
+  resetCrosses();
+  if (totalScoreVal > 0) showTransferOverlay('inter');
+  else showInter();
+}
+
+function nextQuestion() {
+  if (phase === 'splash') {
+    hideSplash();
+    if (gameEnded) {
+      gameEnded = false;
+      currentIndex = 0;
+      resetCrosses();
+    }
+    showInter();
+    return;
+  }
+  if (phase === 'inter') {
+    hideInter();
+    renderBoard();
+    phase = 'game';
+    return;
+  }
+  advance();
+}
+
+function resetCurrentQuestion() {
+  resetScore();
+  resetCrosses();
+  renderBoard();
+}
+
+// Крестики
+document.querySelectorAll('.cross').forEach(c => {
+  c.addEventListener('click', (e) => {
+    e.target.classList.toggle('active');
+    playWrong();
+  });
+});
+
+// Клик по табло команды — передать банк
+teamBoxEls.forEach((box, idx) => {
+  box.addEventListener('click', () => {
+    if (phase !== 'game') return;
+    if (totalScoreVal > 0) {
+      transferTo(idx);
+      playCorrect();
+    }
+  });
+});
+
+// Кнопки окна передачи банка
+document.getElementById('plateLeft').addEventListener('click', () => resolveTransfer(0));
+document.getElementById('plateRight').addEventListener('click', () => resolveTransfer(1));
+document.getElementById('transferSkip').addEventListener('click', () => resolveTransfer(-1));
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+
+  if (e.code === 'KeyM') {
+    soundOn = !soundOn;
+    applySoundState();
+    showToast(soundOn ? 'ЗВУК ВКЛЮЧЁН' : 'ЗВУК ВЫКЛЮЧЕН');
+    return;
+  }
+
+  if (phase === 'transfer') {
+    if (e.code === 'ArrowLeft')  resolveTransfer(0);
+    else if (e.code === 'ArrowRight') resolveTransfer(1);
+    else if (e.code === 'Escape' || e.code === 'Enter') resolveTransfer(-1);
+    return;
+  }
+
+  if (phase === 'game') {
+    const cur = getCurrentQuestion();
+    if (cur && cur.roundType === 'blitz') {
+      if (e.code === 'Space') { e.preventDefault(); blitzMiss(); return; }
+      if (e.code === 'Escape') { deselectBlitz(); return; }
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        blitzReveal(e.key === '0' ? 10 : parseInt(e.key, 10));
+        return;
+      }
+    }
+  }
+
+  if (e.code === 'ArrowRight') {
+    e.preventDefault();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    nextQuestion();
+  }
+  else if (e.code === 'ArrowLeft') {
+    e.preventDefault();
+    if (phase === 'game') resetCurrentQuestion();
+  }
+});
+
+// Инициализация
+showSplash();
+renderBoard();
+</script>
+</body>
+</html>
