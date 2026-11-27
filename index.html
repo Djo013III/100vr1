@@ -397,21 +397,22 @@
 </div>
 
 <!-- ================== АУДИО ==================
-     Замените ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ и имена файлов.
+     Файлы лежат рядом с index.html (в корне репозитория).
+     loop убран — каждый трек играет один раз.
 ================================================== -->
-<audio id="startMusic" loop>
+<audio id="startMusic">
   <source src="start.mp3" type="audio/mpeg">
 </audio>
-<audio id="endMusic" loop>
+<audio id="endMusic">
   <source src="end.mp3" type="audio/mpeg">
 </audio>
-<audio id="supergameMusic" loop>
+<audio id="supergameMusic">
   <source src="supergame.mp3" type="audio/mpeg">
 </audio>
-<audio id="interMusic" loop>
+<audio id="interMusic">
   <source src="inter.mp3" type="audio/mpeg">
 </audio>
- 
+
 <script>
 // ========== ДАННЫЕ ==========
 const DATA = [
@@ -499,22 +500,18 @@ const rightCrossesEl = document.getElementById('rightCrosses');
 
 // ========== АУДИО-ХЕЛПЕРЫ ==========
 function stopAllMusic() {
-  startMusic.pause();
-  endMusic.pause();
-  supergameMusic.pause();
-  interMusic.pause();
+  [startMusic, endMusic, supergameMusic, interMusic].forEach(a => {
+    a.pause();
+    a.currentTime = 0;
+  });
 }
 function playMusic(audioEl) {
   if (!soundOn) return;
   stopAllMusic();
-  audioEl.currentTime = 0;
   audioEl.play().catch(()=>{});
 }
 function pauseAllMusic() {
-  startMusic.pause();
-  endMusic.pause();
-  supergameMusic.pause();
-  interMusic.pause();
+  [startMusic, endMusic, supergameMusic, interMusic].forEach(a => a.pause());
 }
 
 // ========== ЗВУКИ (Web Audio) ==========
@@ -547,17 +544,7 @@ function playWrong() {
     osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.4);
   } catch(e) {}
 }
-function applySoundState() {
-  if (!soundOn) { pauseAllMusic(); return; }
-  if (phase === 'splash') {
-    playMusic(gameEnded ? endMusic : startMusic);
-  } else if (phase === 'inter') {
-    playMusic(interMusic);
-  } else if (phase === 'game') {
-    const q = getCurrentQuestion();
-    if (q && q.roundType === 'blitz') playMusic(supergameMusic);
-  }
-}
+
 let toastTimer = null;
 function showToast(text) {
   const t = document.getElementById('soundToast');
@@ -690,9 +677,7 @@ function renderBoard() {
   rightRoundNumEl.textContent = q.roundNum;
 
   if (q.roundType === 'blitz') {
-    // Верхнюю строку в суперигре НЕ показываем
     questionEl.style.display = 'none';
-
     blitzSelected = null;
 
     const container = document.createElement('div');
@@ -706,7 +691,6 @@ function renderBoard() {
         const row = document.createElement('div');
         row.className = 'blitz-row';
         row.dataset.qi = i;
-        // Пустая строка: ни вопроса, ни подсказки — только чёрный блок и баллы
         row.innerHTML = '<div class="blitz-text blitz-question"></div><div class="blitz-pts">—</div>';
         row.addEventListener('click', () => selectBlitzRow(row));
         colEl.appendChild(row);
@@ -805,7 +789,13 @@ function showSplash() {
   phase = 'splash';
   splashScreen.classList.remove('hidden');
   gameContainer.classList.remove('active');
-  playMusic(gameEnded ? endMusic : startMusic);
+  // На интро музыка не стартует сама — ждёт клавиши +.
+  // На финале end.mp3 запускается автоматически (жест уже был).
+  if (gameEnded) {
+    playMusic(endMusic);
+  } else {
+    stopAllMusic();
+  }
 }
 function hideSplash() {
   splashScreen.classList.add('hidden');
@@ -935,9 +925,18 @@ document.getElementById('transferSkip').addEventListener('click', () => resolveT
 window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') return;
 
+  // === КНОПКА «+» — включить музыку на интро (не запускает игру) ===
+  if ((e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') && phase === 'splash' && !gameEnded) {
+    e.preventDefault();
+    startMusic.currentTime = 0;
+    startMusic.play().catch(()=>{});
+    return;
+  }
+
+  // === M — вкл/выкл звук ===
   if (e.code === 'KeyM') {
     soundOn = !soundOn;
-    applySoundState();
+    if (!soundOn) pauseAllMusic();
     showToast(soundOn ? 'ЗВУК ВКЛЮЧЁН' : 'ЗВУК ВЫКЛЮЧЕН');
     return;
   }
